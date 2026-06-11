@@ -1,0 +1,20 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Model;
+
+class Bus extends Model
+{
+    protected $fillable = [
+        'nama_bus',
+        'plat_nomor',
+        'jumlah_kursi',
+        'status',
+    ];
+
+    public function schedules()
+    {
+        return $this->hasMany(Schedule::class);
+    }
+}
